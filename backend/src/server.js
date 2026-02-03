@@ -1,6 +1,5 @@
 import "dotenv/config";
 import {Command} from "commander";
-import http from "http";
 import app from "./app.js";
 
 import { connectMongo } from '../db/mongo.js';
@@ -10,12 +9,13 @@ const program = new Command();
 
 const PORT = process.env.NODE_PORT || 5000;
 const URL = process.env.NODE_URL || "localhost";
-const NATS_PORT=process.env.NAT_PORT || 4222;
+const NATS_PORT=process.env.NAT_PORT;
 
 
 program
     .option("-p, --port <number>", "Port Number")
     .option("-i --ip <string>", "Server IP")
+    
 
 program.parse(process.argv);
 const options = program.opts();

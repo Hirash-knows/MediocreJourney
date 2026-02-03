@@ -1,5 +1,7 @@
+import "dotenv/config"
 import express from 'express';
 import { request as natsRequest } from '../nats/client.js';
+
 
 const router = express.Router();
 
@@ -13,7 +15,7 @@ router.post('/images', async (req, res) => {
 
   let reply;
   try {
-    reply = await natsRequest('rag.image', { query });
+    reply = await natsRequest('process.env.NATS_SUBJECT', { query });
   } catch (err) {
     if (err.code === 'TIMEOUT') {
       return res.status(504).json({ error: 'RAG timeout' });
@@ -27,7 +29,7 @@ router.post('/images', async (req, res) => {
     
     console.log("NATS reply", reply);
 
-  // ✅ ID → URL conversion (backend responsibility)
+
   const images = reply.images.map(img => ({
     url: `/images/${img.id}`,
     title: img.title,

@@ -3,7 +3,6 @@ import { connectMongo } from '../db/mongo.js';
 import { startRAGSubscriber } from '../nats/subscriber.js';
 import {Command} from "commander";
 
-// dotenv.config({ path: new URL('../.env', import.meta.url) });
 
 await connectMongo(
   process.env.MONGO_URI,
